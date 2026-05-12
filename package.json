@@ -1,0 +1,16 @@
+{
+  "name": "pitlane",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"bun run --cwd packages/api dev\" \"bun run --cwd packages/web dev\"",
+    "db": "docker-compose up -d",
+    "db:stop": "docker-compose down",
+    "migrate": "bun run --cwd packages/api db:migrate",
+    "format": "prettier --write \"packages/**/*.{ts,tsx,json}\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.3.3"
+  }
+}

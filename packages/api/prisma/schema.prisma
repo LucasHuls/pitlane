@@ -1,0 +1,62 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../node_modules/.prisma/client"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  cars         Car[]
+}
+
+model Car {
+  id           String                @id @default(cuid())
+  userId       String
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  make         String
+  model        String
+  year         Int
+  licensePlate String?
+  mileage      Int
+  nickname     String?
+  color        String?
+  apkExpiry    DateTime?
+  createdAt    DateTime              @default(now())
+  logs         MaintenanceLog[]
+  reminders    MaintenanceReminder[]
+}
+
+model MaintenanceLog {
+  id          String   @id @default(cuid())
+  carId       String
+  car         Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+  type        String
+  description String?
+  date        DateTime
+  mileage     Int
+  cost        Decimal? @db.Decimal(10, 2)
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+model MaintenanceReminder {
+  id           String    @id @default(cuid())
+  carId        String
+  car          Car       @relation(fields: [carId], references: [id], onDelete: Cascade)
+  type         String
+  intervalKm   Int?
+  intervalDays Int?
+  lastDoneAt   DateTime?
+  lastDoneKm   Int?
+  nextDueAt    DateTime?
+  nextDueKm    Int?
+  createdAt    DateTime  @default(now())
+}

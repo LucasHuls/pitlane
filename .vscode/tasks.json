@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DB: start",
+      "type": "shell",
+      "command": "docker-compose up -d",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "silent", "panel": "dedicated", "group": "pitlane" },
+      "problemMatcher": []
+    },
+    {
+      "label": "API: dev",
+      "type": "shell",
+      "command": "bun run dev",
+      "options": { "cwd": "${workspaceFolder}/packages/api" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "pitlane" },
+      "problemMatcher": [],
+      "dependsOn": ["DB: start"]
+    },
+    {
+      "label": "Web: dev",
+      "type": "shell",
+      "command": "bun run dev",
+      "options": { "cwd": "${workspaceFolder}/packages/web" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "pitlane" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pitlane: start all",
+      "dependsOn": ["API: dev", "Web: dev"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
